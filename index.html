@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Maker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .resume-container {
+            background-color: white;
+            width: 80%;
+            max-width: 800px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .resume-header {
+            text-align: center;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .resume-header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            color: #333;
+        }
+
+        .resume-header p {
+            font-size: 1.2em;
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 1.8em;
+            color: #007bff;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: "📄 ";
+            margin-right: 10px;
+        }
+
+        .contenteditable {
+            outline: none;
+            min-height: 20px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            transition: border 0.3s;
+        }
+
+        .contenteditable:hover,
+        .contenteditable:focus {
+            border: 1px solid #007bff;
+            background-color: #f9f9ff;
+        }
+
+        ul.contenteditable {
+            list-style-type: disc;
+            padding-left: 20px;
+        }
+
+        .experience-item,
+        .education-item {
+            margin-bottom: 15px;
+        }
+
+        .item-title {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .item-date {
+            font-style: italic;
+            color: #666;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background-color: #e7f3ff;
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: #007bff;
+            font-size: 0.9em;
+        }
+
+        .instructions {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #856404;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            .resume-container {
+                box-shadow: none;
+                padding: 0;
+                width: 100%;
+            }
+            .contenteditable {
+                border: none;
+                padding: 0;
+            }
+            .instructions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <div class="instructions">
+            <p><strong>Instructions:</strong> This is a simple resume maker using only HTML and CSS. Click on any section below to edit the text directly. Add or remove content as needed. Once done, you can print this page (Ctrl+P) to save as PDF or print your resume. All sections are editable for customization.</p>
+        </div>
+
+        <div class="resume-header">
+            <h1 contenteditable="true">Your Full Name</h1>
+            <p contenteditable="true">Email: your.email@example.com | Phone: (123) 456-7890 | LinkedIn: linkedin.com/in/yourname | Location: City, State</p>
+        </div>
+
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p class="contenteditable" contenteditable="true">A brief summary of your professional background, skills, and career objectives. Highlight your key achievements and what you bring to the table.</p>
+        </div>
+
+        <div class="section">
+            <h2>Work Experience</h2>
+            <div class="experience-item">
+                <p class="item-title contenteditable" contenteditable="true">Job Title - Company Name</p>
+                <p class="item-date contenteditable" contenteditable="true">Month Year - Month Year | Location</p>
+                <ul class="contenteditable" contenteditable="true">
+                    <li>Describe your responsibilities and achievements here.</li>
+                    <li>Another bullet point for accomplishments.</li>
+                    <li>Use action verbs like "Developed", "Managed", "Led".</li>
+                </ul>
+            </div>
+            <div class="experience-item">
+                <p class="item-title contenteditable" contenteditable="true">Previous Job Title - Previous Company</p>
+                <p class="item-date contenteditable" contenteditable="true">Month Year - Month Year | Location</p>
+                <ul class="contenteditable" contenteditable="true">
+                    <li>Detail your role and contributions.</li>
+                    <li>Quantify achievements where possible (e.g., increased sales by 20%).</li>
+                </ul>
+            </div>
+            <!-- Add more experience items as needed by copying the div above -->
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+                <p class="item-title contenteditable" contenteditable="true">Degree Name - Institution Name</p>
+                <p class="item-date contenteditable" contenteditable="true">Month Year - Month Year | Location</p>
+                <p class="contenteditable" contenteditable="true">GPA: X.XX (if relevant) | Relevant coursework or honors.</p>
+            </div>
+            <div class="education-item">
+                <p class="item-title contenteditable" contenteditable="true">Another Degree - Another Institution</p>
+                <p class="item-date contenteditable" contenteditable="true">Month Year - Month Year | Location</p>
+                <p class="contenteditable" contenteditable="true">Additional details here.</p>
+            </div>
+            <!-- Add more education items as needed -->
+        </div>
+
+        <div class="section">
+            <h2>Skills</h2>
+            <div class="skills-list contenteditable" contenteditable="true">
+                <span class="skill">Skill 1</span>
+                <span class="skill">Skill 2</span>
+                <span class="skill">Skill 3</span>
+                <span class="skill">Programming Language</span>
+                <span class="skill">Tool/Software</span>
+                <span class="skill">Soft Skill</span>
+                <!-- Add more spans for additional skills -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Projects</h2>
+            <div class="experience-item">
+                <p class="item-title contenteditable" contenteditable="true">Project Name</p>
+                <p class="item-date contenteditable" contenteditable="true">Month Year</p>
+                <ul class="contenteditable" contenteditable="true">
+                    <li>Description of the project and your role.</li>
+                    <li>Technologies used.</li>
+                    <li>Outcomes or links (if applicable).</li>
+                </ul>
+            </div>
+            <!-- Add more project items as needed -->
+        </div>
+
+        <div class="section">
+            <h2>Certifications</h2>
+            <ul class="contenteditable" contenteditable="true">
+                <li>Certification Name - Issuing Organization, Year</li>
+                <li>Another Certification - Details</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Awards & Honors</h2>
+            <ul class="contenteditable" contenteditable="true">
+                <li>Award Name - Organization, Year</li>
+                <li>Another Award - Details</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>References</h2>
+            <p class="contenteditable" contenteditable="true">Available upon request.</p>
+            <!-- Or list them: -->
+            <!-- <p class="item-title contenteditable" contenteditable="true">Reference Name - Position, Company</p> -->
+            <!-- <p contenteditable="true">Contact: email/phone</p> -->
+        </div>
+    </div>
+</body>
+</html>
